@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>~/david | Portfolio</title>
+
+  <!-- Favicon minimalista tipo terminal (>_) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23090D16'/%3E%3Cpath d='M8 11l6 5-6 5M16 21h8' stroke='%2334d399' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+
+  <!-- Metaetiquetas SEO y vista previa al compartir (Open Graph) -->
+  <meta name="description" content="Portfolio técnico de David Navarro. Soporte IT N2, Administración de Sistemas, Redes, Wazuh SIEM y Microsoft Azure." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="David Navarro | Systems & Cloud Administrator" />
+  <meta property="og:description" content="Técnico de Sistemas e Infraestructura IT (N2). Experiencia en soporte crítico, Active Directory, Wazuh SIEM y Azure." />
+  <meta property="og:url" content="https://davidnavarromartin.pages.dev/" />
+  <meta property="og:image" content="https://davidnavarromartin.pages.dev/David.jpg" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            bg: '#090D16',
+            card: '#0F1623',
+            borderSubtle: '#1E293B',
+            accent: '#3B82F6',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Cuadrícula técnica sutil difuminada */
+    .bg-grid {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+      background-size: 40px 40px;
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 50%, transparent 100%);
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 50%, transparent 100%);
+    }
+    /* Efecto sutil de líneas de monitor (scanlines) para el avatar */
+    .scanlines {
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.18),
+        rgba(0, 0, 0, 0.18) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+    }
+    /* Línea de escaneo que baja por la foto */
+    @keyframes scan {
+      0% { transform: translateY(-100%); opacity: 0; }
+      15% { opacity: 0.7; }
+      85% { opacity: 0.7; }
+      100% { transform: translateY(100%); opacity: 0; }
+    }
+    .scan-beam {
+      background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(59, 130, 246, 0.25) 85%,
+        rgba(96, 165, 250, 0.9)
+      );
+      animation: scan 4s ease-in-out infinite;
+    }
+    /* Cursor parpadeante de terminal */
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .cursor-blink {
+      animation: blink 1.1s infinite;
+    }
+    /* Animación de entrada suave para subtítulo y botones */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .fade-up {
+      opacity: 0;
+      animation: fadeUp 0.8s ease-out forwards;
+    }
+    /* Estilo del enlace activo en el navbar */
+    .nav-link.active {
+      color: #f1f5f9;
+      border-bottom: 1px solid #3B82F6;
+    }
+    .nav-link.active .nav-num {
+      color: #3B82F6;
+    }
+    /* Cursor informático personalizado (solo en ordenadores con ratón) */
+    @media (pointer: fine) {
+      body, a, button {
+        cursor: none;
+      }
+    }
+    .cursor-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 6px;
+      background-color: #34d399;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 9999;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+    .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 28px;
+      height: 28px;
+      border: 1px solid rgba(96, 165, 250, 0.7);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 9998;
+      transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease, border-radius 0.2s ease, background-color 0.2s ease;
+    }
+    .cursor-ring.is-hover {
+      width: 38px;
+      height: 38px;
+      border-radius: 4px;
+      border-color: #34d399;
+      background-color: rgba(52, 211, 153, 0.08);
+    }
+    .cursor-dot.is-hover {
+      background-color: #60a5fa;
+      transform: translate(-50%, -50%) scale(1.3);
+    }
+  </style>
+</head>
+<body class="bg-bg text-slate-200 font-sans antialiased selection:bg-accent/30 selection:text-blue-200 relative overflow-x-hidden">
+
+  <!-- Cursor personalizado -->
+  <div id="cursor-dot" class="cursor-dot hidden sm:block"></div>
+  <div id="cursor-ring" class="cursor-ring hidden sm:block"></div>
+
+  <!-- Capas de fondo (cuadrícula + glow ambiental + spotlight del ratón) -->
+  <div class="fixed inset-0 -z-10 pointer-events-none">
+    <div class="absolute inset-0 bg-grid"></div>
+    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[750px] h-[420px] rounded-full bg-blue-500/10 blur-[120px]"></div>
+    <div class="absolute top-1/3 -right-40 w-[450px] h-[450px] rounded-full bg-emerald-500/5 blur-[120px]"></div>
+    <div id="mouse-glow" class="absolute w-[480px] h-[480px] rounded-full -translate-x-1/2 -translate-y-1/2 transition-opacity duration-500 opacity-0" style="background: radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 70%);"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-bg/80 border-b border-borderSubtle">
+    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between font-mono text-sm">
+      <a href="#inicio" class="flex items-center font-mono text-lg font-bold tracking-tight hover:opacity-80 transition">
+        <span class="text-blue-400">~/</span><span class="text-white">david</span><span class="inline-block w-2 h-5 bg-blue-400 ml-1 cursor-blink"></span>
+      </a>
+      <nav class="hidden sm:flex items-center gap-6 text-slate-400">
+        <a href="#inicio" class="nav-link active pb-1 hover:text-slate-100 transition"><span class="nav-num text-slate-500">01</span> Inicio</a>
+        <a href="#stack" class="nav-link pb-1 hover:text-slate-100 transition"><span class="nav-num text-slate-500">02</span> Stack</a>
+        <a href="#certificaciones" class="nav-link pb-1 hover:text-slate-100 transition"><span class="nav-num text-slate-500">03</span> Certificaciones</a>
+        <a href="#proyectos" class="nav-link pb-1 hover:text-slate-100 transition"><span class="nav-num text-slate-500">04</span> Proyectos</a>
+        <a href="#contacto" class="nav-link pb-1 hover:text-slate-100 transition"><span class="nav-num text-slate-500">05</span> Contacto</a>
+      </nav>
+      <!-- Botón hamburguesa solo en móvil -->
+      <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" class="sm:hidden p-2 rounded-lg border border-borderSubtle text-slate-300 hover:text-white hover:border-slate-500 transition font-mono text-xs">
+        [=]
+      </button>
+    </div>
+
+    <!-- Menú desplegable móvil -->
+    <div id="mobile-menu" class="hidden sm:hidden border-t border-borderSubtle bg-bg/95 backdrop-blur-md">
+      <nav class="flex flex-col px-6 py-4 gap-3 font-mono text-sm text-slate-300">
+        <a href="#inicio" class="mobile-nav-link hover:text-blue-400 transition"><span class="text-slate-500">01</span> Inicio</a>
+        <a href="#stack" class="mobile-nav-link hover:text-blue-400 transition"><span class="text-slate-500">02</span> Stack</a>
+        <a href="#certificaciones" class="mobile-nav-link hover:text-blue-400 transition"><span class="text-slate-500">03</span> Certificaciones</a>
+        <a href="#proyectos" class="mobile-nav-link hover:text-blue-400 transition"><span class="text-slate-500">04</span> Proyectos</a>
+        <a href="#contacto" class="mobile-nav-link hover:text-blue-400 transition"><span class="text-slate-500">05</span> Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6">
+
+    <!-- Hero -->
+    <section id="inicio" class="py-16 md:py-24 grid md:grid-cols-12 gap-12 items-center scroll-mt-16">
+      <div class="md:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 font-mono text-xs text-slate-400 fade-up" style="animation-delay: 0.1s;">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>sistemas · redes · cloud · automatización</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight leading-tight text-white cursor-default" id="scramble-container">
+          <span id="scramble-line1" data-value="Systems & Cloud" class="block">Systems &amp; Cloud</span>
+          <span id="scramble-line2" data-value="Administrator" class="block bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent">Administrator</span>
+        </h1>
+
+        <p class="text-slate-400 text-base sm:text-lg leading-relaxed max-w-xl fade-up" style="animation-delay: 0.5s;">
+          Documentando el camino en infraestructura, redes, Azure y laboratorios propios. 
+          Construyendo entornos reales y automatizando tareas paso a paso.
+        </p>
+
+        <div class="flex flex-wrap gap-3 pt-2 fade-up" style="animation-delay: 0.8s;">
+          <a href="#proyectos" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-accent hover:bg-blue-500 text-white font-medium text-sm transition shadow-lg shadow-blue-500/20">
+            Explorar proyectos →
+          </a>
+          <a href="#contacto" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-borderSubtle hover:border-slate-500 bg-card text-slate-200 font-medium text-sm transition">
+            Contacto
+          </a>
+        </div>
+      </div>
+
+      <!-- Visor tipo cámara dinámico -->
+      <div class="md:col-span-5 fade-up" style="animation-delay: 0.4s;">
+        <div id="photo-card" class="group relative p-3 max-w-xs mx-auto md:ml-auto transition-transform duration-200 ease-out" style="transform-style: preserve-3d;">
+          <span class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-blue-400 transition-transform duration-300 group-hover:-translate-x-1 group-hover:-translate-y-1"></span>
+          <span class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-blue-400 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"></span>
+          <span class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-blue-400 transition-transform duration-300 group-hover:-translate-x-1 group-hover:translate-y-1"></span>
+          <span class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-blue-400 transition-transform duration-300 group-hover:translate-x-1 group-hover:translate-y-1"></span>
+
+          <div class="relative aspect-square overflow-hidden bg-slate-900 border border-borderSubtle group-hover:border-blue-400/60 transition-colors duration-300">
+            <img src="David.jpg" alt="David" class="w-full h-full object-cover object-center grayscale-[20%] contrast-105 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500" />
+            <div class="absolute inset-0 scanlines pointer-events-none opacity-60 group-hover:opacity-20 transition-opacity duration-500"></div>
+            <div class="absolute inset-0 scan-beam pointer-events-none"></div>
+          </div>
+
+          <div class="flex items-center justify-between font-mono text-[11px] text-slate-400 mt-2">
+            <span class="flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span>
+              REC · node_01
+            </span>
+            <span id="clock">00:00:00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Consola whoami (se escribe sola al hacer scroll) -->
+    <section class="pb-12">
+      <div class="rounded-xl bg-card/90 backdrop-blur-sm border border-borderSubtle overflow-hidden shadow-2xl">
+        <div class="px-4 py-2.5 bg-slate-900/70 border-b border-borderSubtle flex items-center justify-between">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+          </div>
+          <span class="font-mono text-xs text-slate-500">david@homelab — bash</span>
+        </div>
+        <div id="terminal-body" class="p-6 font-mono text-sm leading-relaxed space-y-1.5 overflow-x-auto min-h-[240px]">
+          <p><span class="text-emerald-400">&gt;</span> <span id="cmd-1"></span></p>
+          <p id="out-1" class="text-slate-300 pb-2 hidden">david</p>
+
+          <p id="line-2" class="hidden"><span class="text-emerald-400">&gt;</span> <span id="cmd-2"></span></p>
+          <div id="out-2" class="grid grid-cols-[110px_1fr] gap-x-4 text-slate-300 pb-2 hidden">
+            <span class="text-blue-400">rol</span><span>IT Support N2 · Aspiring Cloud &amp; SysAdmin</span>
+            <span class="text-blue-400">entorno</span><span>Windows Server / Linux / Azure</span>
+            <span class="text-blue-400">foco</span><span>Active Directory · Redes · SIEM</span>
+          </div>
+
+          <p id="line-3" class="hidden"><span class="text-emerald-400">&gt;</span> <span id="cmd-3"></span></p>
+          <p id="out-3" class="text-blue-400 hidden">active-directory/&nbsp;&nbsp;wazuh-siem/&nbsp;&nbsp;networking/&nbsp;&nbsp;scripts/</p>
+
+          <p id="line-4" class="flex items-center gap-2 pt-1 hidden">
+            <span class="text-emerald-400">&gt;</span>
+            <span class="inline-block w-2 h-4 bg-slate-200 cursor-blink"></span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Métricas -->
+    <section class="pb-20">
+      <div class="grid grid-cols-2 md:grid-cols-4 border border-borderSubtle rounded-xl overflow-hidden bg-card/90 backdrop-blur-sm divide-y md:divide-y-0 md:divide-x divide-borderSubtle">
+        <div class="p-6">
+          <div class="text-3xl font-bold text-white">4+</div>
+          <div class="text-xs font-mono text-slate-400 mt-1">Años en IT</div>
+        </div>
+        <div class="p-6 border-l border-borderSubtle md:border-l-0">
+          <div class="text-3xl font-bold text-white">3</div>
+          <div class="text-xs font-mono text-slate-400 mt-1">Agentes en SIEM</div>
+        </div>
+        <div class="p-6">
+          <div class="text-3xl font-bold text-white">ASIR</div>
+          <div class="text-xs font-mono text-slate-400 mt-1">Técnico Superior</div>
+        </div>
+        <div class="p-6 border-l border-borderSubtle md:border-l-0">
+          <div class="text-3xl font-bold text-white">ITIL 4</div>
+          <div class="text-xs font-mono text-slate-400 mt-1">Foundation · AZ-900 en curso</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stack -->
+    <section id="stack" class="pb-20 scroll-mt-20">
+      <div class="flex items-center justify-between border-b border-borderSubtle pb-4 mb-2">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight cursor-default">
+          <span class="scramble-section bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent" data-value="Stack">Stack</span>
+        </h2>
+      </div>
+      <div class="divide-y divide-borderSubtle">
+        <div class="py-5 grid md:grid-cols-12 gap-4 items-center">
+          <span class="md:col-span-1 font-mono text-xs text-slate-500">01</span>
+          <span class="md:col-span-3 font-semibold text-white">Sistemas</span>
+          <span class="md:col-span-4 text-sm text-slate-400">Windows Server &amp; Linux</span>
+          <div class="md:col-span-4 flex flex-wrap md:justify-end gap-2 font-mono text-xs">
+            <span class="px-2.5 py-1 rounded-full border border-borderSubtle bg-card text-slate-300">Active Directory</span>
+            <span class="px-2.5 py-1 rounded-full border border-borderSubtle bg-card text-slate-300">DNS/SSL</span>
+            <span class="px-2.5 py-1 rounded-full border border-borderSubtle bg-card text-slate-300">VMware</span>
+          </div>
+        </div>
+        <div class="py-5 grid md:grid-cols-12 gap-4 items-center">
+          <span class="md:col-span-1 font-mono text-xs text-slate-500">02</span>
+          <span class="md:col-span-3 font-semibold text-white">Cloud</span>
+          <span class="md:col-span-4 text-sm text-slate-400">Microsoft Azure</span>
+          <div class="md:col-span-4 flex flex-wrap md:justify-end gap-2 font-mono text-xs">
+            <span class="px-2.5 py-1 rounded-full border border-borderSubtle bg-card text-slate-300">AZ-900</span>
+            <span class="px-2.5 py-1 rounded-full border border-borderSubtle bg-card text-slate-300">IAM</span>
+          </div>
+        </div>
+        <div class="py-5 grid md:grid-cols-12 gap-4 items-center">
+          <span class="md:col-span-1 font-mono text-xs text-slate-500">03</span>
+          <span class="md:col-span-3 font-semibold text-white">Seguridad</span>
+          <span class="md:col-span-4 text-sm text-slate-400">Monitorización &amp; Hardening</span>
+          <div class="md:col-span-4 flex flex-wrap md:justify-end gap-2 font-mono text-xs">
+            <span class="px-2.5 py-1 rounded-full border border-borderSubtle bg-card text-slate-300">Wazuh SIEM</span>
+            <span class="px-2.5 py-1 rounded-full border border-borderSubtle bg-card text-slate-300">Firewall</span>
+            <span class="px-2.5 py-1 rounded-full border border-borderSubtle bg-card text-slate-300">DoH</span>
+          </div>
+        </div>
+        <div class="py-5 grid md:grid-cols-12 gap-4 items-center">
+          <span class="md:col-span-1 font-mono text-xs text-slate-500">04</span>
+          <span class="md:col-span-3 font-semibold text-white">Redes</span>
+          <span class="md:col-span-4 text-sm text-slate-400">Routing &amp; Troubleshooting</span>
+          <div class="md:col-span-4 flex flex-wrap md:justify-end gap-2 font-mono text-xs">
+            <span class="px-2.5 py-1 rounded-full border border-borderSubtle bg-card text-slate-300">Fortinet</span>
+            <span class="px-2.5 py-1 rounded-full border border-borderSubtle bg-card text-slate-300">Tailscale</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certificaciones -->
+    <section id="certificaciones" class="pb-20 pt-4 scroll-mt-20">
+      <div class="mb-10">
+        <div class="font-mono text-xs text-slate-400 mb-3">~/certificaciones</div>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-4 cursor-default">
+          <span class="scramble-section bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent" data-value="Certificaciones">Certificaciones</span>
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base max-w-xl leading-relaxed">
+          Certificaciones oficiales de sistemas, redes y gestión IT, con acceso directo al certificado de cada una.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <a href="ITIL%20V4-David.pdf" target="_blank" rel="noopener noreferrer" class="group rounded-xl bg-card/90 backdrop-blur-sm border border-borderSubtle overflow-hidden hover:border-slate-500 transition flex flex-col">
+          <div class="aspect-[16/11] bg-slate-900 overflow-hidden border-b border-borderSubtle">
+            <img src="itil-v4.png" alt="Certificado ITIL 4 Foundation" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300" />
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <div class="font-mono text-[11px] text-slate-400 mb-1.5">01 · PeopleCert</div>
+            <h3 class="text-lg font-bold text-white mb-1">ITIL 4 Foundation</h3>
+            <p class="text-xs text-slate-400 mb-1">IT Service Management</p>
+            <p class="font-mono text-[11px] text-slate-500 mb-5">ID: GR671903466DN</p>
+            <span class="mt-auto font-mono text-xs text-emerald-400 group-hover:text-emerald-300 transition">
+              ver certificado ↗
+            </span>
+          </div>
+        </a>
+
+        <div class="rounded-xl bg-card/40 border border-dashed border-borderSubtle overflow-hidden flex flex-col">
+          <div class="aspect-[16/11] bg-slate-900/40 flex items-center justify-center border-b border-dashed border-borderSubtle">
+            <span class="font-mono text-xs text-slate-500">En preparación</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <div class="font-mono text-[11px] text-slate-500 mb-1.5">02 · Microsoft</div>
+            <h3 class="text-lg font-bold text-slate-300 mb-1">AZ-900</h3>
+            <p class="text-xs text-slate-500 mb-5">Microsoft Azure Fundamentals</p>
+            <span class="mt-auto font-mono text-xs text-slate-600">
+              próximamente
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyectos / Notas -->
+    <section id="proyectos" class="pb-20 scroll-mt-20">
+      <div class="flex items-center justify-between border-b border-borderSubtle pb-4 mb-2">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight cursor-default">
+          <span class="scramble-section bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent" data-value="Últimos proyectos">Últimos proyectos</span>
+        </h2>
+        <span class="font-mono text-xs text-slate-400">homelab log →</span>
+      </div>
+      <div class="divide-y divide-borderSubtle">
+        <a href="#" class="group py-5 grid md:grid-cols-12 gap-3 items-center hover:bg-card/50 px-2 -mx-2 rounded-lg transition">
+          <span class="md:col-span-2 font-mono text-xs text-slate-500">12.2026</span>
+          <span class="md:col-span-2 font-mono text-xs text-amber-400">■ Homelab</span>
+          <div class="md:col-span-6">
+            <h3 class="font-semibold text-white group-hover:text-blue-400 transition">Wazuh SIEM con SSL/TLS propio</h3>
+            <p class="text-sm text-slate-400 truncate">Despliegue de CA raíz propia, certificados firmados y monitorización de agentes.</p>
+          </div>
+          <span class="md:col-span-2 md:text-right font-mono text-xs text-emerald-400">Completado →</span>
+        </a>
+
+        <a href="#" class="group py-5 grid md:grid-cols-12 gap-3 items-center hover:bg-card/50 px-2 -mx-2 rounded-lg transition">
+          <span class="md:col-span-2 font-mono text-xs text-slate-500">11.2026</span>
+          <span class="md:col-span-2 font-mono text-xs text-blue-400">■ Web App</span>
+          <div class="md:col-span-6">
+            <h3 class="font-semibold text-white group-hover:text-blue-400 transition">Simulador interactivo AZ-900</h3>
+            <p class="text-sm text-slate-400 truncate">Banco de 200 preguntas en bloques de 25 con seguimiento de fallos y repaso.</p>
+          </div>
+          <span class="md:col-span-2 md:text-right font-mono text-xs text-emerald-400">Activo →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="pb-24 scroll-mt-20">
+      <div class="rounded-xl bg-card/90 backdrop-blur-sm border border-borderSubtle p-6 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div class="space-y-2">
+          <div class="font-mono text-xs text-slate-400">~/contacto</div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight cursor-default">
+            <span class="scramble-section bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent" data-value="Contacto">Contacto</span>
+          </h2>
+          <p class="text-sm text-slate-400 max-w-md">
+            Disponible para oportunidades en soporte avanzado, sistemas, redes y cloud.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Botón copiar email -->
+          <button id="copy-email-btn" type="button" data-email="davidnavarromartin@gmail.com" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-accent hover:bg-blue-500 text-white font-mono text-xs font-medium transition shadow-lg shadow-blue-500/20">
+            <span id="copy-email-text">Copiar email</span>
+          </button>
+
+          <!-- Descargar CV en PDF -->
+          <a href="CV%20David%20Navarro%20-%20Sistemas%20e%20Infraestructura.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-emerald-500/40 hover:border-emerald-400 bg-emerald-500/10 text-emerald-300 font-mono text-xs font-medium transition">
+            CV (PDF) ↓
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-borderSubtle py-8 text-center font-mono text-xs text-slate-500">
+    ~/david · 2026
+  </footer>
+
+  <script>
+    // Reloj en tiempo real para el visor
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('clock').textContent = now.toTimeString().split(' ')[0];
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Menú móvil
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        mobileMenuBtn.textContent = isOpen ? '[=]' : '[x]';
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn.textContent = '[=]';
+        });
+      });
+    }
+
+    // Botón copiar email en un clic
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    const copyEmailText = document.getElementById('copy-email-text');
+    if (copyEmailBtn && copyEmailText) {
+      copyEmailBtn.addEventListener('click', async () => {
+        const email = copyEmailBtn.dataset.email;
+        try {
+          await navigator.clipboard.writeText(email);
+        } catch {
+          // Respaldo si el navegador bloquea clipboard en local
+          const temp = document.createElement('input');
+          temp.value = email;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+        }
+        copyEmailText.textContent = '¡Copiado! ✓';
+        copyEmailBtn.classList.remove('bg-accent', 'hover:bg-blue-500');
+        copyEmailBtn.classList.add('bg-emerald-600');
+        setTimeout(() => {
+          copyEmailText.textContent = 'Copiar email';
+          copyEmailBtn.classList.add('bg-accent', 'hover:bg-blue-500');
+          copyEmailBtn.classList.remove('bg-emerald-600');
+        }, 2000);
+      });
+    }
+
+    // Spotlight sutil que sigue al ratón
+    const mouseGlow = document.getElementById('mouse-glow');
+    if (mouseGlow && window.matchMedia('(pointer: fine)').matches) {
+      window.addEventListener('mousemove', (e) => {
+        mouseGlow.style.opacity = '1';
+        mouseGlow.style.left = e.clientX + 'px';
+        mouseGlow.style.top = e.clientY + 'px';
+      });
+      document.addEventListener('mouseleave', () => {
+        mouseGlow.style.opacity = '0';
+      });
+    }
+
+    // Indicador de sección activa en el navbar al hacer scroll
+    const navLinks = document.querySelectorAll('.nav-link');
+    const trackedSections = ['inicio', 'stack', 'certificaciones', 'proyectos', 'contacto']
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    function updateActiveNav() {
+      const scrollPos = window.scrollY + 180;
+      let currentId = trackedSections[0]?.id;
+
+      trackedSections.forEach((sec) => {
+        if (sec.offsetTop <= scrollPos) {
+          currentId = sec.id;
+        }
+      });
+
+      if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 40) {
+        currentId = trackedSections[trackedSections.length - 1]?.id;
+      }
+
+      navLinks.forEach((link) => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+      });
+    }
+
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    updateActiveNav();
+
+    // Efecto Text Scramble / Decryption tipo terminal
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789{}[]<>%!*^?+/';
+
+    function runScramble(el, durationMs = 1100) {
+      const target = el.dataset.value;
+      const startTime = performance.now();
+
+      function frame(now) {
+        const progress = Math.min((now - startTime) / durationMs, 1);
+        const revealCount = Math.floor(progress * target.length);
+        let output = '';
+
+        for (let i = 0; i < target.length; i++) {
+          if (target[i] === ' ') {
+            output += ' ';
+          } else if (i < revealCount) {
+            output += target[i];
+          } else {
+            output += chars[Math.floor(Math.random() * chars.length)];
+          }
+        }
+
+        el.textContent = output;
+        if (progress < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          el.textContent = target;
+        }
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    const line1 = document.getElementById('scramble-line1');
+    const line2 = document.getElementById('scramble-line2');
+
+    window.addEventListener('DOMContentLoaded', () => {
+      runScramble(line1, 950);
+      setTimeout(() => runScramble(line2, 1050), 200);
+    });
+
+    document.getElementById('scramble-container').addEventListener('mouseenter', () => {
+      runScramble(line1, 750);
+      setTimeout(() => runScramble(line2, 850), 120);
+    });
+
+    const sectionTitles = document.querySelectorAll('.scramble-section');
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && !entry.target.dataset.played) {
+          entry.target.dataset.played = 'true';
+          runScramble(entry.target, 750);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    sectionTitles.forEach((el) => {
+      sectionObserver.observe(el);
+      el.addEventListener('mouseenter', () => runScramble(el, 650));
+    });
+
+    // Efecto tilt 3D suave en la foto al mover el ratón
+    const photoCard = document.getElementById('photo-card');
+    if (photoCard) {
+      photoCard.addEventListener('mousemove', (e) => {
+        const rect = photoCard.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        photoCard.style.transform = `perspective(700px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
+      });
+      photoCard.addEventListener('mouseleave', () => {
+        photoCard.style.transform = 'perspective(700px) rotateY(0deg) rotateX(0deg)';
+      });
+    }
+
+    // Animación de escritura automática en la consola
+    function typeCommand(el, text, speed = 55) {
+      return new Promise((resolve) => {
+        let i = 0;
+        const timer = setInterval(() => {
+          el.textContent += text[i];
+          i++;
+          if (i >= text.length) {
+            clearInterval(timer);
+            resolve();
+          }
+        }, speed);
+      });
+    }
+
+    async function runTerminalAnimation() {
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+      await wait(300);
+      await typeCommand(document.getElementById('cmd-1'), 'whoami', 70);
+      await wait(250);
+      document.getElementById('out-1').classList.remove('hidden');
+
+      await wait(450);
+      document.getElementById('line-2').classList.remove('hidden');
+      await typeCommand(document.getElementById('cmd-2'), 'cat ~/.profile', 55);
+      await wait(250);
+      document.getElementById('out-2').classList.remove('hidden');
+
+      await wait(550);
+      document.getElementById('line-3').classList.remove('hidden');
+      await typeCommand(document.getElementById('cmd-3'), 'ls ~/lab', 60);
+      await wait(250);
+      document.getElementById('out-3').classList.remove('hidden');
+
+      await wait(300);
+      document.getElementById('line-4').classList.remove('hidden');
+    }
+
+    let terminalPlayed = false;
+    const terminalObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && !terminalPlayed) {
+          terminalPlayed = true;
+          runTerminalAnimation();
+        }
+      });
+    }, { threshold: 0.4 });
+
+    const terminalEl = document.getElementById('terminal-body');
+    if (terminalEl) terminalObserver.observe(terminalEl);
+
+    // Cursor informático personalizado con retardo suave en el anillo
+    const cursorDot = document.getElementById('cursor-dot');
+    const cursorRing = document.getElementById('cursor-ring');
+
+    if (cursorDot && cursorRing && window.matchMedia('(pointer: fine)').matches) {
+      let mouseX = 0, mouseY = 0;
+      let ringX = 0, ringY = 0;
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        cursorDot.style.left = mouseX + 'px';
+        cursorDot.style.top = mouseY + 'px';
+      });
+
+      function animateRing() {
+        ringX += (mouseX - ringX) * 0.18;
+        ringY += (mouseY - ringY) * 0.18;
+        cursorRing.style.left = ringX + 'px';
+        cursorRing.style.top = ringY + 'px';
+        requestAnimationFrame(animateRing);
+      }
+      animateRing();
+
+      const interactiveEls = document.querySelectorAll('a, button, #scramble-container, .scramble-section, #photo-card');
+      interactiveEls.forEach((el) => {
+        el.addEventListener('mouseenter', () => {
+          cursorRing.classList.add('is-hover');
+          cursorDot.classList.add('is-hover');
+        });
+        el.addEventListener('mouseleave', () => {
+          cursorRing.classList.remove('is-hover');
+          cursorDot.classList.remove('is-hover');
+        });
+      });
+    }
+  </script>
+</body>
+</html>
